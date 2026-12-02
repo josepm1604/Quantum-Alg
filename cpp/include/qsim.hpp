@@ -91,6 +91,21 @@ public:
         }
     }
 
+    void mcz(const std::vector<int>& qubits) {
+        if (qubits.empty()) {
+            throw std::invalid_argument("mcz requiere al menos un qubit");
+        }
+        std::size_t mask = 0;
+        for (int q : qubits) {
+            mask |= (1ULL << q);
+        }
+        for (std::size_t idx = 0; idx < dim_; ++idx) {
+            if ((idx & mask) == mask) {
+                state_[idx] = -state_[idx];
+            }
+        }
+    }
+
     void rzz(int q1, int q2, double theta) {
         if (q1 == q2) {
             throw std::invalid_argument("q1 y q2 deben ser distintos");

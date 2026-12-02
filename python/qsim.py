@@ -80,6 +80,17 @@ class StateVector:
                 partner = idx | targ_mask
                 self.state[idx], self.state[partner] = self.state[partner], self.state[idx]
 
+    def mcz(self, qubits: Iterable[int]) -> None:
+        """Aplica Z multicontrolada: invierte la fase cuando todos los qubits dados están en |1>."""
+        mask = 0
+        for q in qubits:
+            mask |= 1 << q
+        if mask == 0:
+            raise ValueError("mcz requiere al menos un qubit")
+        for idx in range(self.dim):
+            if (idx & mask) == mask:
+                self.state[idx] = -self.state[idx]
+
     def rzz(self, q1: int, q2: int, theta: float) -> None:
         """Aplica exp(-i * (theta / 2) * Z_q1 Z_q2)."""
         if q1 == q2:
