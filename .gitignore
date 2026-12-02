@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# C++ / CMake
+cpp/build/
+*.o
+*.out
+
+# IDE / OS
+.vscode/
+.DS_Store
